@@ -1,0 +1,72 @@
+@font-face{font-family:GeistMono;src:url(assets/mono.woff2);font-display:swap}
+:root{--paper:#f5efe3;--pen:#1d3036;--signal:#146377}
+header{transition:background-color .2s,border-color .2s}
+header nav a{transition:color .2s}
+header.paper{background:var(--paper);border-color:#293e452a}
+header.paper nav a{color:#5c625f}
+header.paper nav :is(.brand,.active,a:hover){color:var(--pen)}
+header.paper nav a.active:after{background:var(--signal)}
+header.paper .brand img{filter:none}
+#ai{color-scheme:light;background:var(--paper);color:var(--pen);--ice:var(--signal);--fixed:GeistMono,Consolas,monospace}
+.mission{height:max(100svh,580px);position:relative;overflow:hidden;background:var(--paper)}
+.control{position:relative;width:var(--width);margin:auto;padding-top:var(--nav);height:100%;display:flex;align-items:center}
+.brief{position:relative;z-index:1;width:37%;display:grid;gap:clamp(30px,7svh,82px)}
+.intro h2{font-size:clamp(40px,min(4.4vw,7.7svh),76px);line-height:1.07}
+.intro em{display:block;margin-top:.16em;font-size:.745em;letter-spacing:-.02em;white-space:nowrap}
+.intro p{margin-top:clamp(20px,4svh,42px);max-width:23em;font-size:clamp(17px,min(1.49vw,2.72svh),25px);line-height:1.52;color:#364649}
+.intro strong{white-space:nowrap;color:var(--pen);font-weight:685}
+.stream{position:relative;border-top:1px solid #4858524a;padding-top:1em}
+#freeze{width:40px;height:40px;position:absolute;top:12px;right:0;z-index:1;color:var(--signal);justify-content:flex-end}
+#freeze svg{height:20px;width:20px;stroke-width:3}
+#freeze:hover{color:var(--pen)}
+.packets{position:relative;height:5.55lh;overflow:hidden;font:400 min(1.29vw,2.35svh,20px)/1.46 var(--fixed);color:#5e6968;mask-image:linear-gradient(transparent,#000 7%,#000 92%,transparent)}
+.packet{position:absolute;inset:0 0 auto;white-space:pre;padding:.27lh 0}
+.packet b{color:var(--pen);font-weight:400}
+.packet span{color:var(--signal)}
+.agent-water{
+ position:absolute;left:36%;top:calc(50% + var(--nav)/2);transform:translateY(-50%);
+ width:calc(64% + (100vw - var(--width))/2);height:min(50vw,100% - var(--nav));
+ object-fit:cover;object-position:50% center;pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent,#0002 4%,#000b 11%,#000 17%),
+  linear-gradient(transparent,#0003 5%,#000d 13%,#000 21%,#000 79%,#000d 87%,#0003 96%,transparent);
+ mask-composite:intersect;
+}
+@media(max-height:655px){
+ .brief{gap:4svh}
+ .intro h2{font-size:min(4.2vw,7.4svh)}
+ .intro p{margin-top:3svh;font-size:min(1.5vw,2.95svh);line-height:1.42}
+ .stream{padding-top:.65em}
+}
+
+/* The AquaFin advantage */
+#advantages{display:grid;min-height:100svh;padding:calc(var(--nav) + 3svh) 0 3svh;background:radial-gradient(ellipse 66% 72% at 76% 32%,#112e4b,transparent 88%),var(--bg)}
+#advantages h2{font-size:min(5.3vw,8.1svh,88px);margin-bottom:3svh}
+.innovation{display:grid;grid-template-columns:42% 54%;justify-content:space-between;align-items:center;padding:1.9svh 0;border-top:1px solid #a5ceee3b}
+.innovation:nth-of-type(even){grid-template-columns:54% 42%}
+.innovation:nth-of-type(even) .evidence{order:-1}
+.innovation p{max-width:none;margin:0;line-height:1.45;font-size:clamp(16px,min(1.36vw,2.37svh),23px);color:#cedcec}
+.innovation strong{color:var(--ink);font-weight:650}
+.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2%}
+.evidence > *{display:block;min-width:0;position:relative;overflow:hidden;border-radius:6px;background:#0a2340;height:min(12.25vw,19.2svh,202px)}
+.evidence a::after{content:"↗";position:absolute;right:3%;top:4%;color:white;font:500 1.1rem/1 Geist,sans-serif;text-shadow:0 1px 4px #001226}
+.evidence a:is(:hover,:focus-visible){outline:2px solid var(--ice);outline-offset:2px}
+.evidence img{display:block;width:100%;object-fit:cover}
+.evidence a img{height:100%}
+.evidence .paper-figure{background:#fff;padding:1.5%}
+.evidence .retrieval{background:#f3f2ee}
+.evidence .paper-figure img,.evidence .sequence{object-fit:contain}
+.evidence .paper-figure::after{color:#284461;text-shadow:none;top:1%;right:1.5%}
+.evidence .afloat{object-position:50% 38%}
+/* Show only the product photo at the top right of the original motor sheet. */
+.evidence .motor-photo{background:white}
+.motor-photo img{position:absolute;top:50%;left:50%;transform:translate(-72%,-20.5%);width:auto;height:225%;clip-path:inset(0 5% 58% 50%)}
+@media(min-width:781px) and (max-width:1100px){
+ header nav{gap:2.1vw;font-size:1.55vw}
+}
+@media(max-width:780px){
+ header nav a[href="#advantages"]{display:none}
+ #advantages h2{font-size:9vw}
+ #advantages .innovation{grid-template-columns:1fr;gap:16px;padding:22px 0}
+ #advantages .evidence{order:0}
+ .evidence > *{height:23vw}
+}

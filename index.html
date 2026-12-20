@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06132a">
+<title>AquaFin — Water Monitoring Multi-Robot System</title>
+<link rel="icon" href="assets/fin.svg">
+<link rel="license" href="assets/photo-credits.txt" title="Image sources and licenses">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="agent.css">
+<link rel="stylesheet" href="field-team.css">
+</head>
+<body>
+<header class="cover"><nav>
+  <a class="brand wordmark" href="#hardware"><img src="assets/fin.svg" alt="">AquaFin</a>
+  <a class="active" href="#hardware">Home</a>
+  <a href="#context">Backgrounds</a>
+  <a href="#ai">AI Agent</a>
+  <a href="#advantages">Advantages</a>
+  <a href="#tests">Applications</a>
+  <a href="#team">Team</a>
+</nav></header>
+<main>
+<section id="hardware" aria-label="Hardware">
+ <div class="stage">
+  <canvas class="depth" aria-hidden="true"></canvas>
+  <div class="shell">
+   <div id="product" aria-label="Rotatable 3D model of the AquaFin robot">
+    <img id="poster" alt="" hidden>
+    <canvas id="robot" tabindex="0" aria-label="Drag or use the arrow keys to rotate the robot"></canvas>
+   </div>
+   <div id="slides">
+    <article class="opening show">
+     <h1>AquaFin</h1>
+     <div class="vision">Technology brings the earliest signs of pollution to light,<br>
+      <em>giving us time to protect our waters and all the life they sustain.</em></div>
+    </article>
+    <article inert>
+     <h2>Inside the <em>hull</em></h2>
+     <p>The ESP32 controls both drive systems. GPS and an inertial sensor tell the fleet where each robot is and which way it faces.</p>
+    </article>
+    <article inert>
+     <h2>On <em>land</em></h2>
+     <p>Two voice coil motors pulse inside the hull. The flexible fins bend and push against the ground, moving the robot forward.</p>
+    </article>
+    <article inert>
+     <h2>Into the <em>water</em></h2>
+     <p>The fins carry the robot into the shallows. As the water lifts the robot, the propellers take over.</p>
+    </article>
+    <article inert>
+     <h2>On the <em>water</em></h2>
+     <p>Twin propellers drive the robot forward. Varying the thrust on each side lets it steer across the water.</p>
+    </article>
+   </div>
+   <div class="steps" hidden>
+    <button class="round" id="prev" aria-label="Previous view"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+    <button class="round" id="next" aria-label="Next view"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div id="context">
+  <section id="background" aria-labelledby="background-title">
+   <div class="overview">
+    <div class="mosaic">
+     <a href="https://thirstyplanet.media/articles/thirsty-places-delhi/" title="Yamuna River, India · Mahendra Parikh · CC BY-SA 4.0" target="_blank" rel="noopener">
+      <img src="assets/yamuna.webp" alt="A boat surrounded by foam on the Yamuna River in India">
+     </a>
+     <a href="https://www.biobasedpress.eu/2024/04/toward-a-global-treaty-on-plastic-pollution/" title="Marilao River, Philippines · JFVelasquez Floro · CC0" target="_blank" rel="noopener">
+      <img src="assets/marilao.webp" alt="Floating litter on the Marilao River in the Philippines">
+     </a>
+     <a href="https://commons.wikimedia.org/wiki/File:Untreated_sewage_water_near_S.M.Joshi_bridge.jpg" title="Mutha River, India · Pranav Bam · CC BY-SA 4.0" target="_blank" rel="noopener">
+      <img src="assets/mutha.webp" alt="Untreated sewage flowing into the Mutha River in Pune, India">
+     </a>
+     <a href="https://www.snexplores.org/blog/eureka-lab/teen-converts-water-pollutant-plant-fertilizer" title="Lake Erie · NASA Earth Observatory · Jesse Allen and Robert Simmon, USGS Landsat data" target="_blank" rel="noopener">
+      <img src="assets/erie.webp" alt="A satellite view of an algal bloom spreading across western Lake Erie">
+     </a>
+    </div>
+    <div class="context-copy">
+     <h2 id="background-title"><em>Background</em></h2>
+     <p>Pollution can destroy freshwater habitats and put drinking water at risk.</p>
+     <p><strong>Monitoring pH can flag risks early.</strong> A shift in acidity tells us where to sample next. Identifying the cause takes further testing.</p>
+     <p><strong>AquaFin travels on land and water.</strong> Twin propellers help it cover a wide area while measuring pH. If it runs aground, flexible fins carry it over uneven terrain and back into the water.</p>
+     <button id="inside" class="primary">See inside <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<section id="ai" aria-label="AI Agent">
+ <div class="mission">
+  <div class="control">
+   <div class="brief">
+    <div class="intro">
+     <h2>Agent System <em>Multi-Robot Controller</em></h2>
+     <p>Each boat’s ESP32 sends pH readings and GPS coordinates to the agent. The agent assigns separate routes for <strong>distributed exploration</strong>. If it detects a persistent pH anomaly, it directs nearby boats to that area for <strong>clustered exploration</strong>.</p>
+    </div>
+    <div class="stream">
+     <button id="freeze" aria-label="Pause data stream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button>
+     <div class="packets" aria-live="off" aria-label="Device data"></div>
+    </div>
+   </div>
+   <img class="agent-water" src="assets/agent-water.webp" width="1536" height="1024" alt="Three AquaFin robots floating together in clear shallow water." decoding="async">
+  </div>
+ </div>
+</section>
+<section id="advantages" aria-labelledby="advantages-heading">
+ <div class="page-content">
+  <h2 id="advantages-heading">The AquaFin <em>advantage.</em></h2>
+  <div class="innovation">
+   <p>We built a case library from our <strong>pH gradient tests</strong>. The agent uses <strong>retrieval-augmented generation (RAG)</strong> to match changes in pH across sampling sites to patterns in past tests.</p>
+   <div class="evidence">
+    <img src="assets/advantages/gradient.svg" alt="Sampling points along a pH gradient">
+    <a class="paper-figure retrieval" href="https://www.nature.com/articles/s41586-025-10072-4#Fig2" target="_blank" rel="noopener" title="Asai et al. · Nature (2026) · Extended Data Fig. 1 · CC BY-NC-ND 4.0">
+     <img src="assets/advantages/openscholar.jpg" alt="OpenScholar retrieval, ranking and generation workflow. Read Asai et al. in Nature, 2026.">
+    </a>
+   </div>
+  </div>
+  <div class="innovation">
+   <p>Our <strong>RAG-guided swarm algorithm</strong> uses live pH readings to decide when boats should spread out or converge. In our five simulated tracer searches, the average time to locate the source fell from 7.4 to <strong>6.1&nbsp;hours</strong> with RAG.</p>
+   <div class="evidence">
+    <a class="paper-figure" href="https://www.nature.com/articles/s41467-025-61985-7#Fig3" target="_blank" rel="noopener" title="Nitti et al. · Nature Communications (2025) · Fig. 3 · CC BY-NC-ND 4.0">
+     <img src="assets/advantages/swarm-model.png" alt="Underwater swarm model showing communication and target updates. Read Nitti et al. in Nature Communications, 2025.">
+    </a>
+    <img class="sequence" src="assets/advantages/boats.png" alt="Four frames from the AquaFin paper showing boats R1, R2 and R3 moving closer together">
+   </div>
+  </div>
+  <div class="innovation">
+   <p>AquaFin’s <strong>amphibious drive</strong> helps it recover if it runs aground. We drive two voice coil motors at <strong>120&nbsp;Hz</strong>. Flexible fins turn the vibrations into steps until the boat floats and the propellers take over.</p>
+   <div class="evidence">
+    <div class="motor-photo">
+     <img src="assets/advantages/26vc001.png" alt="26VC001 voice coil motor">
+    </div>
+    <img class="afloat" src="assets/advantages/afloat.jpg" alt="AquaFin entering clear shallow water">
+   </div>
+  </div>
+ </div>
+</section>
+<section id="tests" class="paper-page" aria-labelledby="tests-heading">
+ <div class="page-content">
+  <h2 id="tests-heading"><em>Applications</em></h2>
+  <div class="trio">
+   <div class="trial">
+    <div class="film">
+     <video muted playsinline preload="none" poster="assets/tests/spread.webp" aria-label="Spread out">
+      <source src="assets/tests/spread.webm" type="video/webm">
+      <source src="assets/tests/spread.mp4" type="video/mp4">
+     </video>
+     <button aria-label="Play Spread out">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+       <path class="play" d="M7 4L20 12 7 20Z"/>
+       <path class="pause" d="M8 5V19M16 5V19"/>
+       <path class="replay" d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/>
+      </svg>
+     </button>
+    </div>
+    <h3>Spread out</h3>
+    <p>Each boat follows a different route to map pH across the area.</p>
+   </div>
+   <div class="trial">
+    <div class="film">
+     <video muted playsinline preload="none" poster="assets/tests/gather.webp" aria-label="Close in">
+      <source src="assets/tests/gather.webm" type="video/webm">
+      <source src="assets/tests/gather.mp4" type="video/mp4">
+     </video>
+     <button aria-label="Play Close in">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+       <path class="play" d="M7 4L20 12 7 20Z"/>
+       <path class="pause" d="M8 5V19M16 5V19"/>
+       <path class="replay" d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/>
+      </svg>
+     </button>
+    </div>
+    <h3>Close in</h3>
+    <p>When pH shifts in one area, nearby boats gather to take more readings.</p>
+   </div>
+   <div class="trial">
+    <div class="film">
+     <video muted playsinline preload="none" poster="assets/tests/resume.webp" aria-label="Resume the survey">
+      <source src="assets/tests/resume.webm" type="video/webm">
+      <source src="assets/tests/resume.mp4" type="video/mp4">
+     </video>
+     <button aria-label="Play Resume the survey">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+       <path class="play" d="M7 4L20 12 7 20Z"/>
+       <path class="pause" d="M8 5V19M16 5V19"/>
+       <path class="replay" d="M4 10a8 8 0 1 1 .7 6M4 4v6h6"/>
+      </svg>
+     </button>
+    </div>
+    <h3>Resume the survey</h3>
+    <p>After checking the area, the boats split up to cover gaps in the pH map.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="team" class="paper-page" aria-labelledby="team-heading">
+ <div class="page-content">
+  <h2 id="team-heading">Meet the <em>team</em></h2>
+  <div class="trio">
+   <div class="member">
+    <img src="assets/perry.jpg" loading="lazy" width="600" height="800" alt="Perry">
+    <h3>Perry</h3>
+    <p class="role">Founder &amp; Chief Executive Officer</p>
+    <p>Owns the vision, problem framing, and core solution; leads the pitch, fundraising, and cost structure planning.</p>
+    <p class="focus">Vision &amp; Pitch Fundraising</p>
+   </div>
+   <div class="member">
+    <img src="assets/selina.jpg" loading="lazy" width="600" height="800" alt="Selina">
+    <h3>Selina</h3>
+    <p class="role">Chief Technology &amp; Validation Officer</p>
+    <p>Leads key metrics, validation progress, and unique value proposition; defines the sustainable advantage and technical moat.</p>
+    <p class="focus">Key Metrics Validation</p>
+   </div>
+   <div class="member">
+    <img src="assets/haoran-wang.jpg" loading="lazy" width="600" height="800" alt="Haoran Wang">
+    <h3>Haoran Wang</h3>
+    <p class="role">Chief Business &amp; Strategy Officer</p>
+    <p>Builds the business model, market analysis, and go-to-market plan; owns customer segments, channels, and revenue streams.</p>
+    <p class="focus">Business Model Go-to-Market</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<script defer src="assets/robot.js"></script>
+<script defer src="assets/field.js"></script>
+<script defer src="assets/view.js"></script>
+<script defer src="app.js"></script>
+<script defer src="agent.js"></script>
+<script defer src="fleet.js"></script>
+</body>
+</html>

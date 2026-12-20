@@ -1,0 +1,55 @@
+AquaFin background images
+
+The four images are resized to 1,280 pixels wide, encoded as WebP and
+framed with CSS. Each image retains the terms listed below.
+
+Yamuna River, Uttar Pradesh, India (2016)
+Mahendra Parikh (Mahendraparikh23), CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Yamuna_River,_Uttar_Pradesh,_India_(2016).jpg
+Published in Thirsty Planet
+https://thirstyplanet.media/articles/thirsty-places-delhi/
+
+1129Marilao River System Station Garbage plastic pollution 05
+JFVelasquez Floro, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:1129Marilao_River_System_Station_Garbage_plastic_pollution_05.jpg
+Published in Bio Based Press
+https://www.biobasedpress.eu/2024/04/toward-a-global-treaty-on-plastic-pollution/
+
+Untreated sewage water near S.M.Joshi bridge
+Pranav Bam (Taksheela), CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Untreated_sewage_water_near_S.M.Joshi_bridge.jpg
+
+Toxic Algae Bloom in Lake Erie
+Jesse Allen and Robert Simmon, NASA Earth Observatory, public domain
+Landsat data courtesy of the U.S. Geological Survey
+https://science.nasa.gov/earth/earth-observatory/toxic-algae-bloom-in-lake-erie-76127/
+https://commons.wikimedia.org/wiki/File:Toxic_Algae_Bloom_in_Lake_Erie.jpg
+Published in Science News Explores
+https://www.snexplores.org/blog/eureka-lab/teen-converts-water-pollutant-plant-fertilizer
+
+AquaFin Advantages · Research figures
+
+OpenScholar inference and training, Extended Data Fig. 1
+Akari Asai et al., Synthesizing scientific literature with retrieval-augmented
+language models, Nature (2026). © The Author(s) 2026.
+https://www.nature.com/articles/s41586-025-10072-4#Fig2
+https://www.nature.com/articles/s41586-025-10072-4/figures/2
+
+Schematic of the AUV-integrated swarm model, Fig. 3
+Alessandro Nitti, Marco D. de Tullio, Ivan Federico and Giuseppe Carbone,
+A collective intelligence model for swarm robotics applications,
+Nature Communications (2025). © The Author(s) 2025.
+Panel a includes imagery courtesy of the U.S. Geological Survey.
+https://www.nature.com/articles/s41467-025-61985-7#Fig3
+https://www.nature.com/articles/s41467-025-61985-7/figures/3
+
+Both publisher figures are reproduced unchanged.
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+The AquaFin team's paper supplied the R1–R3
+sequence and the motor specification sheet. The swimming image is
+a frame from the team's field footage.
