@@ -108,16 +108,22 @@
  <div class="page-content">
   <h2 id="advantages-heading">The AquaFin <em>advantage.</em></h2>
   <div class="innovation">
-   <p>We built a case library from our <strong>pH gradient tests</strong>. The agent uses <strong>retrieval-augmented generation (RAG)</strong> to match changes in pH across sampling sites to patterns in past tests.</p>
+   <div>
+    <h3>Physics-Informed <em>RAG</em></h3>
+    <p>Our agent uses <strong>retrieval-augmented generation (RAG)</strong> to match readings to modeled pollution plumes and guide sampling. In successful simulations, RAG cut average search time by <strong class="result">18%</strong> for fixed sources and <strong class="result">20%</strong> for moving sources.</p>
+   </div>
    <div class="evidence">
-    <img src="assets/advantages/gradient.svg" alt="Sampling points along a pH gradient">
+    <img src="assets/advantages/gradient.svg" alt="Illustration of a sampling route toward the source of a pollutant plume">
     <a class="paper-figure retrieval" href="https://www.nature.com/articles/s41586-025-10072-4#Fig2" target="_blank" rel="noopener" title="Asai et al. · Nature (2026) · Extended Data Fig. 1 · CC BY-NC-ND 4.0">
      <img src="assets/advantages/openscholar.jpg" alt="OpenScholar retrieval, ranking and generation workflow. Read Asai et al. in Nature, 2026.">
     </a>
    </div>
   </div>
   <div class="innovation">
-   <p>Our <strong>RAG-guided swarm algorithm</strong> uses live pH readings to decide when boats should spread out or converge. In our five simulated tracer searches, the average time to locate the source fell from 7.4 to <strong>6.1&nbsp;hours</strong> with RAG.</p>
+   <div>
+    <h3>AI-Driven <em>Swarm Coordination</em></h3>
+    <p>One natural language command sends three robots on <strong>separate routes</strong>. When one reported a simulated pH anomaly, the agent sent the other two to investigate. All three followed commands and returned data in <strong class="result">10 of 10 control trials</strong>.</p>
+   </div>
    <div class="evidence">
     <a class="paper-figure" href="https://www.nature.com/articles/s41467-025-61985-7#Fig3" target="_blank" rel="noopener" title="Nitti et al. · Nature Communications (2025) · Fig. 3 · CC BY-NC-ND 4.0">
      <img src="assets/advantages/swarm-model.png" alt="Underwater swarm model showing communication and target updates. Read Nitti et al. in Nature Communications, 2025.">
@@ -126,11 +132,12 @@
    </div>
   </div>
   <div class="innovation">
-   <p>AquaFin’s <strong>amphibious drive</strong> helps it recover if it runs aground. We drive two voice coil motors at <strong>120&nbsp;Hz</strong>. Flexible fins turn the vibrations into steps until the boat floats and the propellers take over.</p>
+   <div>
+    <h3>Dual-Drive <em>Amphibious Robotics</em></h3>
+    <p>On land, two voice coil motors vibrate the <strong>flexible fins</strong> to move AquaFin forward. Once afloat, <strong>twin propellers</strong> take over. Our 456.9&nbsp;g prototype crossed from land into water in <strong class="result">9 of 10 outdoor trials</strong>.</p>
+   </div>
    <div class="evidence">
-    <div class="motor-photo">
-     <img src="assets/advantages/26vc001.png" alt="26VC001 voice coil motor">
-    </div>
+    <img class="motor-drawing" src="assets/advantages/voice-coil.jpg" alt="Voice coil motor dimensions in cross section and side view">
     <img class="afloat" src="assets/advantages/afloat.jpg" alt="AquaFin entering clear shallow water">
    </div>
   </div>
