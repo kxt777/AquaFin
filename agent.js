@@ -1,6 +1,7 @@
 // The three sample packets rotate independently of the static field image.
 (() => {
- const section=$('#ai'), header=$('header'), applications=$('#tests');
+ const section=$('#ai'), header=$('header');
+ const paperSections=[section,...document.querySelectorAll('.paper-page')];
  const fleet=[
   {id:'AF-01',gps:[30.251203,120.147238],ph:7.23},
   {id:'AF-02',gps:[30.251052,120.147568],ph:7.14},
@@ -28,7 +29,10 @@
  function track(){
   const {top,bottom}=section.getBoundingClientRect();
   const mid=header.offsetHeight*.5;
-  header.classList.toggle('paper',(top<mid && bottom>mid) || applications.getBoundingClientRect().top<mid);
+  header.classList.toggle('paper',paperSections.some(el=>{
+   const rect=el.getBoundingClientRect();
+   return rect.top<=mid && rect.bottom>mid;
+  }));
   if(paused||document.hidden||top>innerHeight*.5||bottom<header.offsetHeight){
    clearInterval(timer);timer=null;
   }else if(!timer){

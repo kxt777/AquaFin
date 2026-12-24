@@ -53,3 +53,9 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/
 The R1–R3 sequence comes from the AquaFin team's paper.
 The team provided the voice coil motor drawing and the footage
 used for the frame of AquaFin entering the water.
+
+Market illustrations and video placeholder
+
+markets.webp contains three AI-generated examples of a monitoring buoy,
+fish pens and tidal channels. They illustrate potential uses of AquaFin.
+The film cover reuses the team's prototype footage (afloat.jpg).

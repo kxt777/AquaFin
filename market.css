@@ -1,0 +1,144 @@
+/* Navigation and the environmental message */
+header nav{gap:clamp(14px,2.1vw,40px);font-size:clamp(14px,1.28vw,19px);white-space:nowrap}
+.vision{font-size:min(4.1vw,7.1svh,68px);line-height:1.08}
+.context-copy h2{font-size:min(5.3vw,8.7svh,87px)}
+@media(max-width:1080px){
+ header nav{gap:1.6vw;font-size:1.48vw}
+ header .wordmark{font-size:3vw}
+}
+@media(max-width:780px){
+ header nav{gap:3.2vw;font-size:clamp(13px,3.65vw,16px)}
+ header .wordmark{font-size:clamp(23px,6.4vw,30px)}
+ nav a[href="#hardware"]:not(.brand){display:none}
+ .context-copy h2{font-size:clamp(41px,9vw,62px)}
+}
+@media(min-width:375px) and (max-width:469px){
+ header nav{font-size:3.45vw;gap:2.35vw}
+ header .wordmark{font-size:5.75vw}
+}
+@media(max-width:374px){
+ nav a[href="#business"]{display:none}
+}
+@media(max-width:780px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .opening{align-self:stretch}
+ .vision{font-size:min(9vw,5.4svh);max-width:9em}
+ .vision em{display:block}
+}
+
+/* The market and film echo the navy hardware pages. */
+#market,#video{
+ background:radial-gradient(ellipse 68% 78% at 62% 40%,#102f50,transparent 85%),var(--bg);
+ min-height:100svh;display:grid;align-items:center;padding:calc(var(--nav) + 4svh) 0 5svh;
+}
+#market h2,#video h2,#business h2{text-align:center;font-size:clamp(46px,min(5.25vw,9.1svh),88px)}
+#market .trio{margin-top:clamp(28px,6.5svh,80px)}
+/* Each third of the texture is a 2:1 scene. Keep the crop inside its boundaries. */
+.habitat{aspect-ratio:1.52;border-radius:9px;background:#0c2440 url(assets/markets.webp) center/auto 302% no-repeat}
+.station{background-position:center top}
+.marsh{background-position:center bottom}
+#market h3{display:flex;align-items:center;gap:.36em;font-size:clamp(21px,min(2.12vw,3.9svh),36px)}
+#market svg,.includes svg,.values svg{flex:none;stroke-width:1.85}
+#market svg{width:1.26em;height:1.26em;color:var(--ice)}
+#market p{color:#c9d9e8;font-size:clamp(16px,min(1.36vw,2.47svh),22px)}
+
+/* Pilot offer */
+.offer,.pilots,.team-story,#video p{
+ max-width:none;margin:2.3svh auto 0;text-align:center;color:#405052;
+ font-size:clamp(17px,min(1.58vw,2.84svh),25px);text-wrap:balance;
+}
+.service{
+ display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(32px,6.6svh,86px);
+ padding:clamp(27px,4.4svh,58px) 0;border-block:1px solid #1d303641
+}
+.service h3{font-size:clamp(24px,min(2.18vw,3.9svh),36px);line-height:1.1;font-weight:540;letter-spacing:-.045em;margin:0}
+.service small{font-size:.63em;letter-spacing:0;font-weight:430}
+.rates{padding-left:5%}
+.rates dl,.includes ul,.values{margin:0;padding:0;list-style:none}
+.rates dl{display:grid;gap:3.4svh;margin-top:3.6svh}
+.rates dt,.rates span,.includes li,.pilots,.values li{
+ font-size:clamp(16px,min(1.42vw,2.5svh),23px);letter-spacing:-.02em
+}
+.rates dd{margin:.14em 0 0;color:var(--signal);font-size:clamp(32px,min(3.5vw,5.8svh),56px);letter-spacing:-.052em;line-height:1.12;font-weight:490;white-space:nowrap}
+.rates span{color:#405052;font-weight:390}
+.includes{border-left:1px solid #1d303641;display:flex;flex-direction:column;text-align:center;padding-inline:5% 0}
+.includes ul{display:grid;grid-template-columns:1fr 1fr;flex:auto;align-items:center;row-gap:2svh;margin-top:3svh}
+.includes li{display:grid;justify-items:center;gap:.55em}
+.includes svg{width:clamp(42px,min(4.3vw,7.5svh),68px);height:auto;color:var(--signal)}
+.pilots{margin-top:3.8svh}
+.pilots strong{white-space:nowrap;color:var(--signal);font-weight:600}
+
+/* One reserved 16:9 slot, independent of the three experimental clips. */
+#video{background:radial-gradient(ellipse at 50% 50%,#123458,transparent 78%),#030d1d}
+#video h2{font-size:clamp(42px,min(5vw,8.3svh),80px)}
+#video p{margin-top:1.5svh;font-size:clamp(15px,min(1.4vw,2.6svh),23px);color:#b8d0e7}
+.film-frame{aspect-ratio:16/9;position:relative;width:min(100%,108svh,1250px);margin:4svh auto 0;overflow:hidden;border-radius:10px;background:#000;box-shadow:0 14px 55px #0005}
+.film-cover,.film-cover img,.film-frame video{display:block;width:100%;height:100%}
+.film-cover img{object-fit:cover}
+.film-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04172f19,transparent 48%,#031327cf)}
+.film-cover span{position:absolute;bottom:6%;left:5%;z-index:1;color:white;font:italic clamp(25px,min(4.2vw,6.6svh),68px)/1 Instrument,Georgia,serif}
+
+/* Team and shared values */
+#team{padding-block:calc(var(--nav) + 3svh) 3svh}
+#team h2{font-size:clamp(42px,min(5vw,7.8svh),80px)}
+.team-story{font-size:clamp(16px,min(1.46vw,2.45svh),23px);max-width:44em;margin-top:1.8svh}
+#team .trio{margin-top:2.8svh}
+#team .member{grid-row:span 4;grid-template-rows:subgrid}
+#team .member img{height:min(25.5svh,330px);width:min(93%,25.5svh,330px)}
+#team .member h3{font-size:clamp(25px,min(2.25vw,4svh),40px)}
+#team .member p{font-size:clamp(15px,min(1.32vw,2.25svh),21px)}
+.values{display:flex;justify-content:space-evenly;gap:12px;margin-top:4.2svh;padding-top:3.2svh;border-top:1px solid #1d303641}
+.values li{display:flex;align-items:center;gap:.57em;font-weight:500}
+.values svg{height:1.96em;width:1.96em;color:var(--signal)}
+@media(min-width:781px) and (max-height:680px){
+ #team .member img{height:21svh;width:21svh}
+ .values{margin-top:2.5svh;padding-top:2.5svh}
+}
+@media(max-width:780px){
+ #market h2,#business h2,#video h2,#team h2{font-size:clamp(38px,10vw,60px)}
+ #market .page-content,#business .page-content{max-width:540px}
+ #market .trio{gap:clamp(20px,3.2svh,32px);margin-top:4svh}
+ #market .trio>div{display:grid;grid-template-columns:33% 1fr;column-gap:4%}
+ .habitat{aspect-ratio:auto;grid-row:1/3}
+ #market h3{font-size:clamp(17px,4.85vw,24px);margin:0;align-self:end}
+ #market p{font-size:clamp(14px,3.94vw,18px);margin-top:.4em;line-height:1.38;align-self:start}
+ #market .trio>div{min-height:clamp(110px,19svh,165px)}
+ #market,#business{padding-block:calc(var(--nav) + 3svh) 3svh}
+ .service{grid-template-columns:1fr;gap:18px;margin-top:20px;padding-block:18px}
+ .rates{padding:0;text-align:center}
+ .rates dl{margin-top:16px;gap:14px}
+ .rates dd{font-size:clamp(29px,8.4vw,39px)}
+ .includes{padding:16px 0 0;border:0;border-top:1px solid #1d303641}
+ .includes ul{margin-top:16px;row-gap:14px}
+ .includes li{font-size:15px;gap:6px}
+ .includes svg{width:36px}
+ .pilots{margin-top:22px}
+ #video{min-height:60svh;padding-block:calc(var(--nav) + 5svh) 9svh}
+ #video p{font-size:clamp(12px,3.4vw,16px)}
+ #team .member img{width:min(68vw,32svh);height:min(68vw,32svh)}
+ #team .member p{font-size:17px}
+ .values{display:grid;justify-content:center}
+}
+@media(max-width:780px) and (max-height:755px){
+ #business{padding-block:calc(var(--nav) + 2svh) 2svh}
+ #business h2{font-size:clamp(32px,8vw,40px)}
+ .offer,.pilots{font-size:15px;margin-top:12px}
+ .service{padding-block:12px;margin-top:14px;gap:12px}
+ .service h3{font-size:21px}
+ .rates dl{margin-top:10px;gap:10px}
+ .rates dd{font-size:28px}
+ .includes{padding-top:12px}
+ .includes ul{row-gap:9px;margin-top:10px}
+ .includes svg{width:30px}
+ .includes li{gap:4px;font-size:14px}
+}
+@media(min-width:781px) and (max-height:510px){
+ #market,#business{padding-block:calc(var(--nav) + 2svh) 2svh}
+ #market h2,#business h2{font-size:36px}
+ #market .trio{margin-top:3svh}
+ .habitat{aspect-ratio:1.96}
+ #market h3{margin-top:.4em}
+ #market p{font-size:15px;margin-top:.35em}
+ .service{margin-top:3svh;padding-block:3svh}
+ .offer,.pilots{margin-top:2svh}
+ .includes svg{width:32px}
+}
